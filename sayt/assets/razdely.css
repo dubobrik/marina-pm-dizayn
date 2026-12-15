@@ -67,7 +67,40 @@
 .shug-mini td:last-child{text-align:right;white-space:nowrap}
 .shug-mini td b{color:#e0b66d;font-weight:600}
 
+/* 15.12 «О мастере» ярче: карточки-достижения с золотыми иконками, принципы на тёмных карточках */
+#o-mastere{background:radial-gradient(120% 90% at 85% 0%,#f7eee1 0%,#e9dccb 55%,#e1cfb8 100%)}
+#o-mastere .small{color:#9a6a1f;font-weight:600}
+#o-mastere .tcard{max-width:none;background:#fffaf2}
+.mzb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+.mzb{display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border-radius:18px;background:#fffaf2;border:1.5px solid #c9a265;box-shadow:0 10px 26px rgba(120,84,30,.12),0 0 0 5px rgba(201,162,101,.12);text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+a.mzb:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(120,84,30,.2),0 0 0 5px rgba(201,162,101,.24)}
+.mzb-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#d9b06a);box-shadow:0 4px 12px rgba(160,110,30,.35);margin-bottom:4px}
+.mzb-ic svg{width:22px;height:22px;fill:none;stroke:#2a1d0c;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mzb b{font-family:Lora,serif;font-weight:600;font-size:24px;line-height:1.1;color:#1d1814}
+.mzb b.mzb-num{font-size:46px;line-height:1.05;background:var(--gold,#d9b06a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(120,80,20,.3))}
+.mzb span{font-size:14px;line-height:1.45;color:#5b4a3a}
+.mzb em{margin-top:auto;padding-top:6px;font:600 11px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a6a1f;font-style:normal}
+#o-mastere .principles{gap:16px;margin-top:8px}
+#o-mastere .principles li{border:0;border-top:3px solid #d9b06a;border-radius:18px;background:#1d1814;padding:22px 22px 20px;box-shadow:0 12px 28px rgba(30,20,10,.22)}
+#o-mastere .principles i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #c9a265;margin-bottom:14px}
+#o-mastere .principles i svg{width:22px;height:22px;fill:none;stroke:#e9c27a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#o-mastere .principles h3{color:#f0c879}
+#o-mastere .principles span{color:#e3d6c1;font-family:Lora,serif;font-size:16px;line-height:1.5}
+
+/* 15.12 «Мои дипломы»: заглушки до фото Марины (заменить .dipl.zaglushka на figure с фото) */
+.dipl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dipl{aspect-ratio:3/4;border-radius:14px;background:linear-gradient(160deg,#fffaf2,#f1e4d0);border:1.5px solid #c9a265;box-shadow:inset 0 0 0 8px #fffaf2,inset 0 0 0 9.5px rgba(201,162,101,.6),0 10px 26px rgba(120,84,30,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px}
+.dipl svg{width:54px;height:54px;fill:none;stroke:#b8873a;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.dipl b{font-family:Lora,serif;font-weight:500;font-size:22px;color:#4a3a28}
+.dipl span{font:500 11px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a0855f}
+
 @media(max-width:900px){
+ .mzb-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .mzb{padding:16px 14px 14px}
+ .mzb b{font-size:21px}
+ .mzb b.mzb-num{font-size:38px}
+ .mzb span{font-size:13px}
+ .dipl-grid{grid-template-columns:repeat(2,1fr);gap:14px}
  .zony-nav{margin:-10px 0 28px}
  .zona-h{font-size:30px}
  .dalee{margin:-18px 0 30px}
