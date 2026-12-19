@@ -49,32 +49,53 @@
 .kubki li:before{content:"★";background:linear-gradient(145deg,#f6dd9b,#c9973f 55%,#8a6420);color:#2a1d0c}
 .galki li:before{content:"✓";border:1.5px solid #c9a265;color:#e0b66d}
 
-/* 19.12 подблок «Участие в чемпионатах» внутри #razvitie */
-.champ-box{margin-top:52px;padding-top:42px;border-top:1px solid rgba(201,162,101,.32)}
-.champ-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px}
-.champ-head h3{font-family:Lora,serif;font-weight:500;font-size:clamp(28px,3.2vw,40px);color:#f6ead6;margin:10px 0 10px;line-height:1.15}
-.champ-head .lead{margin-bottom:0}
-.champ-arrows{display:flex;gap:10px;flex-shrink:0}
-.champ-arr{width:44px;height:44px;border-radius:50%;border:1.5px solid #c9a265;background:rgba(201,162,101,.1);color:#f2d283;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s,transform .15s}
-.champ-arr:hover{background:var(--gold,#d9b06a);color:#241b10;transform:scale(1.06)}
-.champ-arr:active{transform:scale(.95)}
-.champ-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+/* 19.12 подблок «Участие в чемпионатах»: компактный вход на странице + полноэкранная галерея внутри */
+.champ-box{margin-top:42px}
+.champ-teaser{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:28px 32px;border-radius:20px;background:linear-gradient(135deg,rgba(201,162,101,.14),rgba(24,20,16,.92) 60%);border:1.5px solid rgba(201,162,101,.65);box-shadow:0 16px 40px rgba(0,0,0,.35);cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
+.champ-teaser:hover{transform:translateY(-2px);border-color:#f2d283;box-shadow:0 20px 46px rgba(0,0,0,.48),0 0 0 4px rgba(201,162,101,.14)}
+.champ-t-info{max-width:600px}
+.champ-t-info h3{font-family:Lora,serif;font-weight:500;font-size:clamp(24px,2.8vw,34px);color:#f6ead6;margin:8px 0 10px;line-height:1.15}
+.champ-t-info .lead{margin:0;font-size:16px;color:#d6c7b0}
+.champ-t-right{display:flex;align-items:center;gap:22px;flex-shrink:0}
+.champ-t-thumbs{display:flex;align-items:center}
+.champ-t-thumbs img{width:64px;height:84px;object-fit:cover;border-radius:10px;border:1.5px solid #c9a265;box-shadow:0 6px 16px rgba(0,0,0,.5);margin-left:-14px;background:#181410}
+.champ-t-thumbs img:first-child{margin-left:0}
+.champ-open-btn{margin:0;white-space:nowrap}
+
+/* Полноэкранный подблок (модальная галерея, z-index 40 < .lb 50) */
+body.champ-open{overflow:hidden}
+.champ-modal{position:fixed;inset:0;z-index:40;background:#120f0c;color:#f6ead6;display:flex;flex-direction:column}
+.champ-modal[hidden]{display:none}
+.champ-m-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;background:rgba(18,15,12,.96);border-bottom:1px solid rgba(201,162,101,.32);flex-shrink:0}
+.champ-m-back{background:transparent;border:1.5px solid rgba(201,162,101,.6);color:#f2d283;padding:8px 16px;border-radius:30px;font:600 12px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.champ-m-back:hover{background:var(--gold,#d9b06a);color:#241b10;border-color:transparent}
+.champ-m-label{font:500 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b89c74}
+.champ-m-x{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(201,162,101,.55);background:transparent;color:#f2d283;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.champ-m-x:hover{background:var(--gold,#d9b06a);color:#241b10;border-color:transparent}
+.champ-m-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.champ-m-body{max-width:1280px;margin:0 auto;padding:34px 32px 48px}
+.champ-m-head{margin-bottom:24px}
+.champ-m-head h3{font-family:Lora,serif;font-weight:500;font-size:clamp(28px,3.6vw,44px);color:#f6ead6;margin:10px 0 12px;line-height:1.12}
+.champ-m-head .lead{margin:0;max-width:740px}
+.champ-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
 .champ-tabs button{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:30px;border:1.5px solid rgba(201,162,101,.65);background:transparent;color:#e3d6c1;font:500 12.5px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .champ-tabs button span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:20px;background:rgba(201,162,101,.2);color:#f2d283;font-size:11px;font-weight:600}
 .champ-tabs button:hover{border-color:#f2d283;color:#f6ead6}
 .champ-tabs button.act{background:var(--gold,#d9b06a);color:#241b10;border-color:transparent;font-weight:700}
 .champ-tabs button.act span{background:rgba(36,27,16,.18);color:#241b10}
-.champ-ryad{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x proximity;gap:18px;padding:8px 4px 18px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-color:#c9a265 #1c1814;scrollbar-width:thin}
-.champ-ryad::-webkit-scrollbar{height:7px}
-.champ-ryad::-webkit-scrollbar-track{background:#1c1814;border-radius:8px}
-.champ-ryad::-webkit-scrollbar-thumb{background:#c9a265;border-radius:8px}
-.champ-ryad figure{flex:0 0 270px;scroll-snap-align:start}
-.champ-ryad figure.is-hidden{display:none}
-.champ-ryad .celo img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#181410}
-.champ-ryad .vid-r video{width:100%;aspect-ratio:3/4;object-fit:contain;background:#000}
-.champ-foot{display:flex;align-items:center;flex-wrap:wrap;gap:16px 26px;margin-top:26px}
-.champ-foot .btn{margin:0}
-.champ-hint{font-family:Lora,serif;font-style:italic;font-size:15px;color:#b89c74}
+.champ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.champ-grid figure{margin:0;width:100%}
+.champ-grid figure.is-hidden{display:none}
+.champ-grid .celo img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#181410;border-radius:14px}
+.champ-grid .vid-r video{width:100%;aspect-ratio:3/4;object-fit:contain;background:#000;border-radius:14px}
+.champ-grid figcaption{font-size:15px;margin-top:10px;line-height:1.4}
+.champ-m-cta{margin-top:42px;padding:30px 32px;border-radius:20px;background:linear-gradient(135deg,rgba(201,162,101,.16),rgba(28,23,18,.95));border:1.5px solid #c9a265;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.champ-m-cta h4{font-family:Lora,serif;font-weight:500;font-size:clamp(22px,2.4vw,30px);color:#f6ead6;margin:8px 0 8px}
+.champ-m-cta p{margin:0;font-family:Lora,serif;font-size:16px;color:#d6c7b0}
+.champ-m-cta .btn{margin:0}
+.champ-m-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 28px;background:rgba(18,15,12,.97);border-top:1px solid rgba(201,162,101,.36);flex-shrink:0}
+.champ-m-bar span{font-family:Lora,serif;font-size:16px;color:#e3d6c1}
+.champ-m-bar .btn{margin:0;padding:12px 24px}
 
 /* тренер */
 .trener{padding:90px 32px}
@@ -155,14 +176,23 @@ a.mzb:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(120,84,30,.2)
  .shug-mini summary{font-size:19px}
  .shug-mini summary:after{margin-left:0}
  #voloski .lead:after,#ledi .lead:after,#zazhivshiy .lead:after,#otzyvy .lead:after{content:" · листайте вбок →";font-style:italic;color:#a88a62}
- .champ-box{margin-top:38px;padding-top:32px}
- .champ-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:18px}
- .champ-arrows{display:none}
+ .champ-box{margin-top:30px}
+ .champ-teaser{flex-direction:column;align-items:flex-start;gap:18px;padding:22px 20px}
+ .champ-t-right{width:100%;flex-direction:column;align-items:flex-start;gap:16px}
+ .champ-t-thumbs img{width:56px;height:74px}
+ .champ-open-btn{width:100%;text-align:center}
+ .champ-m-top{padding:12px 16px}
+ .champ-m-label{display:none}
+ .champ-m-body{padding:22px 18px 34px}
  .champ-tabs{gap:8px;margin-bottom:20px}
  .champ-tabs button{padding:8px 14px;font-size:11.5px;letter-spacing:.06em}
- .champ-ryad{margin:0 -22px;padding:6px 22px 14px;gap:14px;scroll-snap-type:x mandatory;scroll-padding-left:22px}
- .champ-ryad figure{flex:0 0 74vw;scroll-snap-align:start}
- .champ-ryad .vid-r{flex-basis:74vw}
- .champ-ryad .vid-r video{width:100%;max-width:none;height:auto;aspect-ratio:3/4}
- .champ-foot{margin-top:22px}
+ .champ-grid{display:grid;grid-template-columns:1fr;gap:22px;overflow:visible;margin:0;padding:0}
+ .champ-grid figure{flex:none;width:100%}
+ .champ-grid .vid-r{flex:none;width:100%}
+ .champ-grid .vid-r video{width:100%;max-width:none;height:auto;aspect-ratio:3/4}
+ .champ-m-cta{padding:22px 18px;margin-top:28px}
+ .champ-m-cta .btn{width:100%;text-align:center}
+ .champ-m-bar{padding:10px 16px;justify-content:center}
+ .champ-m-bar span{display:none}
+ .champ-m-bar .btn{width:100%;text-align:center;padding:13px 20px}
 }
