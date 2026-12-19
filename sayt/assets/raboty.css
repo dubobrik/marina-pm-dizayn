@@ -38,6 +38,7 @@ a.see:after{content:" ↓"}
  .raboty .lead{margin-bottom:30px}
  .kh h3{font-size:24px}
  .kh:after{content:"листайте →";font-family:Lora,serif;font-style:italic;font-size:14px;color:#8c6f50;margin-left:auto}
+ .kejs:has(.ryad > figure:only-child) .kh:after{content:none}
  .ryad,.otzyvy .ryad{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -22px;padding:6px 22px 14px;-webkit-overflow-scrolling:touch}
  .ryad figure{flex:0 0 74vw;scroll-snap-align:center}
  .ryad .vid-r{flex-basis:auto}
