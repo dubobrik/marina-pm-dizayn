@@ -101,6 +101,8 @@ body.champ-open{overflow:hidden}
 .trener{padding:90px 32px}
 .trener h2{margin:14px 0 22px;max-width:820px}
 .trener .tcard{max-width:720px;margin-bottom:28px}
+.trener .trener-vid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:960px;margin:30px 0 36px}
+.trener .trener-vid video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
 
 /* шугаринг компактно */
 .shug-mini{background:#0c0b0a;border-top:1px solid #3a2f22;padding:26px 0}
@@ -173,6 +175,9 @@ a.mzb:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(120,84,30,.2)
  .regalii li{font-size:16px}
  .trener{padding:70px 22px}
  .trener h2{font-size:34px;overflow-wrap:anywhere}
+ .trener .trener-vid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px -22px 28px;padding:6px 22px 14px;-webkit-overflow-scrolling:touch}
+ .trener .trener-vid figure{flex:0 0 78vw;scroll-snap-align:center}
+ .trener .trener-vid .vid-r video{width:100%;max-width:none;height:auto;aspect-ratio:9/16}
  .shug-mini summary{font-size:19px}
  .shug-mini summary:after{margin-left:0}
  #voloski .lead:after,#ledi .lead:after,#zazhivshiy .lead:after,#otzyvy .lead:after{content:" · листайте вбок →";font-style:italic;color:#a88a62}
